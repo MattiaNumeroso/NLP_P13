@@ -15,6 +15,7 @@ I generated a controlled corpus with four LLMs (Llama 3.3 70B, Mistral Large, GP
 - **Unsupervised:** PCA, t-SNE, UMAP and K-Means group the texts by genre (ARI ≈ 0.98) and not by model (ARI ≈ 0). The genre dominates the variance.
 - **Supervised:** a Random Forest on 163 stylometric features recognises the model with 89.9% accuracy in grouped cross-validation and
   **93.1% on a test set of unseen prompts** (149/160, 95% CI 88.1–96.1%; chance is 25%). With only the 40 most important features it reaches 90.0%.
+- **Caveat:** much of the signal is typographic and formatting-related. On the full texts, 11 formatting counts alone reach 86.9% on the test set, and after normalising the text the accuracy is 86.9% (CV 85.0%). Length is a confound: with all texts truncated to 200 words, length alone is near chance (28.1%), the classifier reaches 83.8% on the original text and 75.0% on the normalised text, and formatting alone 85.6%. See notebook 01, cell 40, and the scripts in `controlli/`.
 - **Tone masks** (Hemingway, academic, casual, Gen Z): the accuracy falls to 70.3% but stays far above chance.
 - **Imitation between models** (2 example texts in the prompt): the imitator is fooled in 3–22% of the texts in three pairs out of four, and in 53% for GPT-OSS imitating Qwen.
 
